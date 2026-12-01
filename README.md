@@ -3,4 +3,4 @@ Código fuente de prácticas, laboratorios y tareas del curso de Programación A
 
 # Repositorio GIT
 ## Alumno: Angel Danny Castañeda Ruíz
-## Programación Aplicada I - Grupo B
+## Programación Aplicada II - Grupo A
