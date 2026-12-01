@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Contacto - Instituto de Programación Aplicada</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="contenedor">
+        <!-- Cabecera -->
+        <header id="cabecera">
+            <img src="img/elearning.jpg" alt="E-Learning" class="logo"/>
+            <h1 class="titulo-principal">Instituto de Programación Aplicada</h1>
+        </header>
+
+        <!-- Barra de navegación -->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="quienes-somos.html">Quiénes somos</a></li>
+                <li><a href="cursos.html">Cursos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <!-- Contenido Principal -->
+        <main>
+            <section id="contenido-principal">
+                <h2 class="titulo">Contáctenos</h2>
+                <p class="introduccion-contacto">Complete el siguiente formulario con su consulta o sugerencia:</p>
+                
+                <!-- Formulario Vistoso -->
+                <form action="#" method="post" class="formulario-tarjeta">
+                    <div class="grupo-campo">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Nombre" required class="control-input"/>
+                    </div>
+                    
+                    <div class="grupo-campo">
+                        <label for="dni">DNI:</label>
+                        <input type="text" id="dni" name="dni" placeholder="DNI" required class="control-input"/>
+                    </div>
+                    
+                    <div class="grupo-campo">
+                        <label for="correo">Correo:</label>
+                        <input type="email" id="correo" name="correo" placeholder="Correo electrónico" required class="control-input"/>
+                    </div>
+                    
+                    <div class="grupo-campo">
+                        <label>Tipo de consulta:</label>
+                        <div class="grupo-radio">
+                            <label><input type="radio" name="tipo" value="consulta" checked/> Consulta</label>
+                            <label><input type="radio" name="tipo" value="sugerencia"/> Sugerencia</label>
+                            <label><input type="radio" name="tipo" value="informacion"/> Información</label>
+                        </div>
+                    </div>
+                    
+                    <div class="grupo-campo">
+                        <label for="mensaje">Consulta:</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Deje sus comentarios o sugerencias" class="control-textarea"></textarea>
+                    </div>
+                    
+                    <div class="grupo-boton">
+                        <input type="submit" value="Enviar" class="boton-enviar"/>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Barra lateral derecha (Solo la imagen de soporte grande) -->
+            <aside id="lateral-contacto">
+                <img src="img/soporte.png" alt="Atención al Estudiante" class="img-lateral-grande"/>
+            </aside>
+        </main>
+
+        <!-- Pie de página -->
+        <footer>
+            Derechos reservados Instituto de Programación Aplicada. Telef. 01965347894
+        </footer>
+    </div>
+</body>
+</html>
