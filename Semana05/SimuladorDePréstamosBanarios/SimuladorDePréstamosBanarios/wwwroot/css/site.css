@@ -1,0 +1,66 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.simulador-input {
+  background-color: #eef4fb;
+  border: 1px solid #b8cce4;
+}
+
+.simulador-input:focus {
+  background-color: #f6faff;
+  border-color: #258cfb;
+}
+
+.tabla-cronograma {
+  border-color: #c5d6c0;
+}
+
+.tabla-cronograma thead th {
+  background-color: #dc3545;
+  color: #ffffff;
+  border-color: #b02a37;
+  font-weight: 600;
+}
+
+.tabla-cronograma tbody tr:nth-child(odd) td {
+  background-color: #ffffff;
+}
+
+.tabla-cronograma tbody tr:nth-child(even) td {
+  background-color: #eaf5e4;
+}
+
+.tabla-cronograma th,
+.tabla-cronograma td {
+  border: 1px solid #c5d6c0;
+  vertical-align: middle;
+}

@@ -1,0 +1,88 @@
+@page
+@using Ejercicio03.Models
+@model NotasEstudiantesModel
+@{
+    ViewData["Title"] = "Notas de Estudiantes";
+
+    @* Lista de n estudiantes con sus datos y notas cargadas previamente por código *@
+    var listaEstudiantes = new List<Estudiante>()
+    {
+        new Estudiante { Nombre = "Carlos Mendoza", Edad = 20, Genero = "Masculino", Nota1 = 15, Nota2 = 14, Nota3 = 16 },
+        new Estudiante { Nombre = "María Quispe", Edad = 19, Genero = "Femenino", Nota1 = 17, Nota2 = 18, Nota3 = 16 },
+        new Estudiante { Nombre = "Luis Paredes", Edad = 21, Genero = "Masculino", Nota1 = 8, Nota2 = 9, Nota3 = 10 },
+        new Estudiante { Nombre = "Ana Torres", Edad = 20, Genero = "Femenino", Nota1 = 13, Nota2 = 12, Nota3 = 14 },
+        new Estudiante { Nombre = "Jorge Chávez", Edad = 22, Genero = "Masculino", Nota1 = 7, Nota2 = 8, Nota3 = 9 },
+        new Estudiante { Nombre = "Lucía Fernández", Edad = 18, Genero = "Femenino", Nota1 = 16, Nota2 = 15, Nota3 = 17 },
+        new Estudiante { Nombre = "Pedro Salazar", Edad = 21, Genero = "Masculino", Nota1 = 10, Nota2 = 8, Nota3 = 9 },
+        new Estudiante { Nombre = "Valeria Díaz", Edad = 19, Genero = "Femenino", Nota1 = 12, Nota2 = 11, Nota3 = 13 },
+        new Estudiante { Nombre = "Diego Huamán", Edad = 23, Genero = "Masculino", Nota1 = 6, Nota2 = 9, Nota3 = 8 },
+        new Estudiante { Nombre = "Sofía Rojas", Edad = 20, Genero = "Femenino", Nota1 = 14, Nota2 = 15, Nota3 = 13 }
+    };
+
+    @* Función para calcular el promedio de un estudiante *@
+    double calcularPromedio(Estudiante est)
+    {
+        return (est.Nota1 + est.Nota2 + est.Nota3) / 3.0;
+    }
+
+    int totalTodos = 0;
+    int totalAprobados = 0;
+    int totalDesaprobados = 0;
+}
+
+<h1>Ejercicio 3</h1>
+<h4>Notas y Promedios de Estudiantes</h4>
+<hr />
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="border border-dark p-3 h-100">
+            <h3>Todos los estudiantes</h3>
+            <div class="ms-2">
+                @foreach (var est in listaEstudiantes)
+                {
+                    var promedio = calcularPromedio(est);
+                    totalTodos++;
+                    <p class="mb-1">@est.Nombre - Promedio: @promedio.ToString("F2")</p>
+                }
+            </div>
+            <p class="mt-3 mb-0 fw-bold">Total de estudiantes: @totalTodos</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="border border-dark p-3 h-100">
+            <h3>Estudiantes aprobados</h3>
+            <div class="ms-2">
+                @foreach (var est in listaEstudiantes)
+                {
+                    var promedio = calcularPromedio(est);
+                    @if (promedio >= 10.5)
+                    {
+                        totalAprobados++;
+                        <p class="mb-1">@est.Nombre - Promedio: @promedio.ToString("F2")</p>
+                    }
+                }
+            </div>
+            <p class="mt-3 mb-0 fw-bold">Total de estudiantes: @totalAprobados</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="border border-dark p-3 h-100">
+            <h3>Estudiantes desaprobados</h3>
+            <div class="ms-2">
+                @foreach (var est in listaEstudiantes)
+                {
+                    var promedio = calcularPromedio(est);
+                    @if (promedio < 10.5)
+                    {
+                        totalDesaprobados++;
+                        <p class="mb-1">@est.Nombre - Promedio: @promedio.ToString("F2")</p>
+                    }
+                }
+            </div>
+            <p class="mt-3 mb-0 fw-bold">Total de estudiantes: @totalDesaprobados</p>
+        </div>
+    </div>
+</div>

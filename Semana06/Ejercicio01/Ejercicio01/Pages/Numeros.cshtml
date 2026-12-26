@@ -1,0 +1,101 @@
+@page
+@model NumerosModel
+@{
+    ViewData["Title"] = "Números";
+
+    @* Generación de la lista con 20 números aleatorios *@
+    Random random = new Random();
+    var listaNumeros = new List<int>();
+    int i;
+
+    for (i = 0; i < 20; i++)
+    {
+        listaNumeros.Add(random.Next(1, 101));
+    }
+
+    @* Función para verificar si un número es primo *@
+    bool esPrimo(int numero)
+    {
+        if (numero <= 1)
+        {
+            return false;
+        }
+
+        for (int j = 2; j * j <= numero; j++)
+        {
+            if (numero % j == 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    int cantPares = 0;
+    int cantImpares = 0;
+    int cantPrimos = 0;
+}
+
+<h1>Ejercicio 1</h1>
+<h4>Lista de Números</h4>
+<p class="fw-bold">
+    @for (i = 0; i < listaNumeros.Count; i++)
+    {
+        @(i > 0 ? ", " : "")@listaNumeros[i]
+    }
+</p>
+<hr />
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="border border-dark p-3 h-100">
+            <h3>Números pares</h3>
+            <div class="ms-3">
+                @foreach (var num in listaNumeros)
+                {
+                    @if (num % 2 == 0)
+                    {
+                        <p class="mb-1">@num</p>
+                        cantPares++;
+                    }
+                }
+            </div>
+            <p class="mt-3 mb-0">Cantidad de pares: @cantPares</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="border border-dark p-3 h-100">
+            <h3>Números impares</h3>
+            <div class="ms-3">
+                @foreach (var num in listaNumeros)
+                {
+                    @if (num % 2 != 0)
+                    {
+                        <p class="mb-1">@num</p>
+                        cantImpares++;
+                    }
+                }
+            </div>
+            <p class="mt-3 mb-0">Cantidad de impares: @cantImpares</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="border border-dark p-3 h-100">
+            <h3>Números primos</h3>
+            <div class="ms-3">
+                @foreach (var num in listaNumeros)
+                {
+                    @if (esPrimo(num))
+                    {
+                        <p class="mb-1">@num</p>
+                        cantPrimos++;
+                    }
+                }
+            </div>
+            <p class="mt-3 mb-0">Cantidad de primos: @cantPrimos</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+﻿@page
+@model PruebasRazor.Pages.PruebaModel
+@{
+}
+<p>@DateTime.Now</p>
+<p>@DateTime.IsLeapYear(2026)</p>
+@*Calculo de diferencia de fechas*@
+<p>La fecha de la semana pasado fue: @(DateTime.Now - TimeSpan.FromDays(7))</p>
+@{
+    var mensaje = "Hola alumnos de Sistemas UNC";
+
+    string convertirMayusculas(string cadena)
+    {
+        return cadena.ToUpper();
+    }
+}
+<p>@mensaje</p>
+<p>@convertirMayusculas(mensaje)</p>

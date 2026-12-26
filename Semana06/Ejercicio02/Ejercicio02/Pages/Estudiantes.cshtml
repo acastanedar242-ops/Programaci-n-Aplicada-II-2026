@@ -1,0 +1,66 @@
+@page
+@using Ejercicio02.Models
+@model EstudiantesModel
+@{
+    ViewData["Title"] = "Estudiantes";
+
+    @* Lista de n estudiantes con nombre, edad y género *@
+    var listaEstudiantes = new List<Estudiante>()
+    {
+        new Estudiante { Nombre = "Carlos Mendoza", Edad = 20, Genero = "Masculino" },
+        new Estudiante { Nombre = "María Quispe", Edad = 19, Genero = "Femenino" },
+        new Estudiante { Nombre = "Luis Paredes", Edad = 21, Genero = "Masculino" },
+        new Estudiante { Nombre = "Ana Torres", Edad = 20, Genero = "Femenino" },
+        new Estudiante { Nombre = "Jorge Chávez", Edad = 22, Genero = "Masculino" },
+        new Estudiante { Nombre = "Lucía Fernández", Edad = 18, Genero = "Femenino" },
+        new Estudiante { Nombre = "Pedro Salazar", Edad = 21, Genero = "Masculino" },
+        new Estudiante { Nombre = "Valeria Díaz", Edad = 19, Genero = "Femenino" },
+        new Estudiante { Nombre = "Diego Huamán", Edad = 23, Genero = "Masculino" },
+        new Estudiante { Nombre = "Sofía Rojas", Edad = 20, Genero = "Femenino" }
+    };
+
+    int cantVarones = 0;
+    int cantMujeres = 0;
+}
+
+<h1>Ejercicio 2</h1>
+<h4>Lista de Estudiantes por Género</h4>
+<hr />
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="border border-dark p-3 h-100">
+            <h3>Varones</h3>
+            <div class="ms-3">
+                @foreach (var est in listaEstudiantes)
+                {
+                    @if (est.Genero == "Masculino")
+                    {
+                        <p class="mb-1">@est.Nombre - @est.Edad años</p>
+                        cantVarones++;
+                    }
+                }
+            </div>
+            <p class="mt-3 mb-0 fw-bold">Total de varones: @cantVarones</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="border border-dark p-3 h-100">
+            <h3>Mujeres</h3>
+            <div class="ms-3">
+                @foreach (var est in listaEstudiantes)
+                {
+                    @if (est.Genero == "Femenino")
+                    {
+                        <p class="mb-1">@est.Nombre - @est.Edad años</p>
+                        cantMujeres++;
+                    }
+                }
+            </div>
+            <p class="mt-3 mb-0 fw-bold">Total de mujeres: @cantMujeres</p>
+        </div>
+    </div>
+</div>
+
+<p class="mt-3 fw-bold">Total de estudiantes en ambas listas: @(cantVarones + cantMujeres)</p>
